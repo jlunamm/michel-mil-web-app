@@ -84,7 +84,7 @@ Ambiente 7,5 % y Menaje 2,5 %, y todos se pueden editar desde la app.
 ### Funciones
 - **Ranking** de los restaurantes visitados, ordenado por nota. **Por probar** se ordena de la A a la Z o por recientes.
 - Búsqueda que ignora los acentos y filtros: sin ubicación, Michelin, Repsol, nuevos, categoría y provincia.
-- **Mapa** con la nota dentro de cada pin, pines cercanos agrupados y filtro probados / por probar.
+- **Mapa** con la nota dentro de cada pin, pines cercanos agrupados y filtros combinables: probados / por probar y **categoría** (wine bar, arrocería…). El mapa se acerca solo a los pines filtrados.
 - **Ubicación obligatoria** al añadir un restaurante. Se elige buscando la dirección, tocando el mapa, arrastrando el pin o con «mi ubicación».
 - Los restaurantes importados no tienen ubicación y muestran un **«!» rojo** («Falta ubicación») en la lista, la ficha y el mapa. Al tocarlo se abre el buscador.
 - Nota **directa** o **por criterios**. Los **criterios y sus pesos se pueden editar**: añadir, renombrar, borrar y ajustar a 100 %.

@@ -33,6 +33,7 @@ export interface UI {
   picker: PickerState | null;
   toast: Toast | null;
   mapFilter: 'all' | 'visitado' | 'pendiente';
+  mapCategory: string; // '' = all, '-' = without category, else a category id
 }
 
 export interface Ctx {

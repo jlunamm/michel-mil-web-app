@@ -215,3 +215,9 @@ select.field { appearance: none; -webkit-appearance: none; }
 .stepper-value.empty, .big-stepper .stepper-value.empty { font-family: var(--font); font-size: 14px; font-weight: 600; color: var(--muted); }
 .crit-form { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .crit-form > div:first-child { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.map-filters { display: flex; gap: 8px; align-items: center; }
+.map-filters .map-seg { align-self: auto; flex-shrink: 0; }
+.map-cat { height: 40px; background: rgba(23,26,33,.94); min-width: 0; flex-shrink: 1; }
+.map-cat.on { background: var(--text); }
+.map-cat-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-empty { position: absolute; z-index: 500; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76%; text-align: center; background: rgba(23,26,33,.94); border-radius: 16px; padding: 14px 16px; font-size: 14px; color: var(--text-2); line-height: 1.45; }

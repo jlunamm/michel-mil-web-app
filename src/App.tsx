@@ -29,7 +29,7 @@ const TAB_SCREENS: Screen[] = TABS.map((t) => t.k);
 
 function initialUI(): UI {
   return {
-    screen: 'ranking', history: [], detailId: '', form: null, picker: null, toast: null, mapFilter: 'all',
+    screen: 'ranking', history: [], detailId: '', form: null, picker: null, toast: null, mapFilter: 'all', mapCategory: '',
     filters: { q: '', chip: 'all', categoryId: '', province: '' }
   };
 }
