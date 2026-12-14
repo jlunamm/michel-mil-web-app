@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+.DS_Store
+*.local
+*.local.json
+
+# personal documents (guide with screenshots of real data) and the original Excel
+*.docx
+*.xlsx

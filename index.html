@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E1014" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Michelmil" />
+    <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>Michelmil</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // If the app cannot start, show why instead of a blank screen.
+      (function () {
+        function show(msg) {
+          var r = document.getElementById('root');
+          if (!r || r.childElementCount) return;
+          r.innerHTML = '<div style="font-family:-apple-system,sans-serif;color:#E8EAF0;background:#0E1014;min-height:100vh;padding:48px 20px;box-sizing:border-box">' +
+            '<div style="font-size:12px;letter-spacing:.16em;font-weight:700"><span style="color:#FF6B5B">MICHEL</span><span style="color:#FFD166">MIL</span></div>' +
+            '<h1 style="font-size:26px;margin:8px 0 12px">La app no ha podido arrancar</h1>' +
+            '<p style="color:#C9CDD6;line-height:1.5">Envía esta información a quien mantiene la app:</p>' +
+            '<pre style="white-space:pre-wrap;background:#171A21;border-radius:12px;padding:12px;font-size:12px;color:#FFC2C2"></pre></div>';
+          r.querySelector('pre').textContent = msg + '\n\n' + navigator.userAgent;
+        }
+        window.addEventListener('error', function (e) { show('Error: ' + (e.message || e.error || 'desconocido') + (e.filename ? '\n' + e.filename + ':' + e.lineno : '')); });
+        window.addEventListener('unhandledrejection', function (e) { show('Error: ' + ((e.reason && e.reason.message) || e.reason)); });
+        setTimeout(function () { show('Tiempo agotado: no se mostró nada en 10 segundos.'); }, 10000);
+      })();
+    </script>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+// Address search with OpenStreetMap's Nominatim service (free, no key).
+// Usage policy: at most 1 request per second, no search-as-you-type, show the attribution, cache results.
+// https://operations.osmfoundation.org/policies/nominatim/
+
+export interface Place {
+  label: string; // full address as Nominatim writes it
+  name: string; // name of the place, if it is a venue
+  lat: number; lng: number;
+  city: string; province: string; country: string;
+}
+
+const BASE = 'https://nominatim.openstreetmap.org';
+const cache = new Map<string, unknown>();
+let last = 0;
+
+async function get(url: string): Promise<unknown> {
+  if (cache.has(url)) return cache.get(url);
+  if (import.meta.env.VITE_MOCK === '1') {
+    const { mockGeo } = await import('../data/mock');
+    return mockGeo(url);
+  }
+  const wait = last + 1100 - Date.now(); // never more than one request per second
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  last = Date.now();
+  const res = await fetch(url, { headers: { 'Accept-Language': 'es' } });
+  if (!res.ok) throw new Error('El buscador de direcciones respondió con HTTP ' + res.status);
+  const json = await res.json();
+  cache.set(url, json);
+  return json;
+}
+
+interface NomAddress { city?: string; town?: string; village?: string; municipality?: string; suburb?: string; county?: string; province?: string; state?: string; country?: string }
+interface NomResult { display_name: string; name?: string; lat: string; lon: string; address?: NomAddress }
+
+function toPlace(x: NomResult): Place {
+  const a = x.address ?? {};
+  return {
+    label: x.display_name, name: x.name ?? '',
+    lat: Number(x.lat), lng: Number(x.lon),
+    city: a.city || a.town || a.village || a.municipality || '',
+    province: a.province || a.county || a.state || '',
+    country: a.country || ''
+  };
+}
+
+/** Search an address or a venue name ("Lera Castroverde de Campos"). */
+export async function search(q: string): Promise<Place[]> {
+  const url = BASE + '/search?format=jsonv2&addressdetails=1&limit=6&q=' + encodeURIComponent(q.trim());
+  return ((await get(url)) as NomResult[]).map(toPlace);
+}
+
+/** The address of a point on the map (after tapping it or dragging the pin). */
+export async function reverse(lat: number, lng: number): Promise<Place | null> {
+  const url = BASE + '/reverse?format=jsonv2&addressdetails=1&zoom=18&lat=' + lat.toFixed(6) + '&lon=' + lng.toFixed(6);
+  const r = (await get(url)) as NomResult & { error?: string };
+  return r && !r.error ? toPlace(r) : null;
+}
+
+/** A shorter address for the card: "Calle de X, 12, Madrid" instead of the whole Nominatim line. */
+export function shortAddress(label: string): string {
+  const parts = label.split(',').map((s) => s.trim()).filter(Boolean);
+  return parts.slice(0, Math.min(4, parts.length)).join(', ');
+}
+
+/** Opens Apple Maps (iPhone) with the restaurant. */
+export function mapsLink(name: string, lat: number, lng: number): string {
+  return 'https://maps.apple.com/?ll=' + lat + ',' + lng + '&q=' + encodeURIComponent(name);
+}
