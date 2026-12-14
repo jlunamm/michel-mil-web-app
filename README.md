@@ -89,7 +89,7 @@ Ambiente 7,5 % y Menaje 2,5 %, y todos se pueden editar desde la app.
 - Los restaurantes importados no tienen ubicación y muestran un **«!» rojo** («Falta ubicación») en la lista, la ficha y el mapa. Al tocarlo se abre el buscador.
 - Nota **directa** o **por criterios**. Los **criterios y sus pesos se pueden editar**: añadir, renombrar, borrar y ajustar a 100 %.
 - **Categorías editables**: añadir, renombrar, describir y borrar, moviendo sus restaurantes a otra categoría.
-- Ficha con mapa, desglose de la nota, platos, observaciones y «Cómo llegar» (Apple Maps).
+- Ficha con mapa, desglose de la nota, platos y observaciones. La ubicación y «Cómo llegar» se abren a elegir en **Mapas** (Apple) o **Google Maps**, también desde el pin del mapa.
 - **Guía** con estadísticas: progreso «Michelmil quinientos», probados / por probar, Michelin, Repsol, top 5, categorías y provincias.
 - Borrado con «Deshacer». Todo funciona sin conexión salvo el mapa y el buscador de direcciones.
 

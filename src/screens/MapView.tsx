@@ -3,6 +3,7 @@ import L from 'leaflet';
 import { useApp } from '../AppContext';
 import { activeRestaurants, hasLocation, place } from '../lib/ranking';
 import { int, score } from '../lib/format';
+import { mapsLink } from '../lib/geo';
 import { createMap, pinIcon } from '../components/LeafletMap';
 import { Icon } from '../components/Icons';
 // must come after LeafletMap (which makes Leaflet global for this plug-in)
@@ -74,7 +75,9 @@ export default function MapView() {
       markers.push(L.marker(p, { icon, title: r.name }).bindPopup(
         `<div class="pop-name">${esc(r.name)}</div><div style="color:#9AA0AE">${esc(meta)}</div>` +
         `<div style="margin-top:4px">${visited ? (s !== null ? 'Tu nota: <b>' + score(s) + '</b>' + (x?.rank ? ' · #' + x.rank : '') : 'Visitado, sin nota') : 'Por probar'}</div>` +
-        `<button class="pop-btn" data-id="${esc(r.id)}">Ver ficha</button>`, { closeButton: true, minWidth: 200, autoPanPaddingTopLeft: [12, 150], autoPanPaddingBottomRight: [12, 60] }));
+        `<button class="pop-btn" data-id="${esc(r.id)}">Ver ficha</button>` +
+        `<div class="pop-links"><a href="${esc(mapsLink('apple', r.name, r.lat!, r.lng!))}" target="_blank" rel="noopener">Mapas</a>` +
+        `<a href="${esc(mapsLink('google', r.name, r.lat!, r.lng!))}" target="_blank" rel="noopener">Google Maps</a></div>`, { closeButton: true, minWidth: 200, autoPanPaddingTopLeft: [12, 150], autoPanPaddingBottomRight: [12, 60] }));
     }
     g.addLayers(markers);
     // zoom to the pins the first time, and again whenever the filters change (e.g. only "Wine bar")

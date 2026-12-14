@@ -62,7 +62,17 @@ export function shortAddress(label: string): string {
   return parts.slice(0, Math.min(4, parts.length)).join(', ');
 }
 
-/** Opens Apple Maps (iPhone) with the restaurant. */
-export function mapsLink(name: string, lat: number, lng: number): string {
-  return 'https://maps.apple.com/?ll=' + lat + ',' + lng + '&q=' + encodeURIComponent(name);
+export type MapsApp = 'apple' | 'google';
+
+/**
+ * Link that opens the restaurant in Apple Maps ("Mapas") or Google Maps.
+ * On the iPhone both open their app if it is installed (Google Maps otherwise opens in Safari).
+ * route = true opens directions to the restaurant instead of just showing it.
+ */
+export function mapsLink(app: MapsApp, name: string, lat: number, lng: number, route = false): string {
+  const ll = lat + ',' + lng;
+  if (app === 'apple') return 'https://maps.apple.com/?' + (route ? 'daddr=' + ll + '&q=' : 'll=' + ll + '&q=') + encodeURIComponent(name);
+  return route
+    ? 'https://www.google.com/maps/dir/?api=1&destination=' + ll
+    : 'https://www.google.com/maps/search/?api=1&query=' + ll;
 }

@@ -221,3 +221,17 @@ select.field { appearance: none; -webkit-appearance: none; }
 .map-cat.on { background: var(--text); }
 .map-cat-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .map-empty { position: absolute; z-index: 500; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76%; text-align: center; background: rgba(23,26,33,.94); border-radius: 16px; padding: 14px 16px; font-size: 14px; color: var(--text-2); line-height: 1.45; }
+
+/* "Abrir en Mapas / Google Maps" */
+.map-tap { position: relative; display: block; width: 100%; padding: 0; background: none; text-align: left; }
+.map-tap-hint { position: absolute; z-index: 500; right: 10px; top: 10px; display: flex; align-items: center; gap: 6px; background: rgba(23,26,33,.92); color: var(--text); font-size: 12px; font-weight: 600; border-radius: 10px; padding: 6px 10px; }
+.sheet-backdrop { position: fixed; z-index: 30; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 520px; background: var(--surface); border-radius: 24px 24px 0 0; padding: 18px 16px calc(16px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 10px; animation: sheet-up .18s ease-out; }
+@keyframes sheet-up { from { transform: translateY(30px); opacity: .5; } to { transform: none; opacity: 1; } }
+.sheet-option { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 12px; border-radius: 16px; background: var(--surface-2); color: var(--text); text-decoration: none; }
+.sheet-option b { font-size: 16px; }
+.sheet-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
+.sheet-icon.apple { background: #3A86F7; }
+.sheet-icon.google { background: #34A853; }
+.leaflet-container .pop-links { display: flex; gap: 6px; margin-top: 6px; }
+.leaflet-container .pop-links a { flex: 1; text-align: center; min-height: 34px; line-height: 34px; border-radius: 10px; background: var(--surface-3); color: var(--text); font-weight: 600; text-decoration: none; }

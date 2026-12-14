@@ -4,15 +4,15 @@ import { useApp } from '../AppContext';
 import { saveRestaurant } from '../data/store';
 import { hasLocation, place } from '../lib/ranking';
 import { date, euros, nowIso, pct, score } from '../lib/format';
-import { mapsLink } from '../lib/geo';
 import { createMap, pinIcon } from '../components/LeafletMap';
 import { Icon } from '../components/Icons';
-import { Back, Badges, Bar, Brand } from '../components/Bits';
+import { Back, Badges, Bar, Brand, MapsSheet } from '../components/Bits';
 
 export default function Detail() {
   const { data, ranked, criteria, catName, ui, back, openForm, openPicker, toast } = useApp();
   const r = data.restaurants.find((x) => x.id === ui.detailId);
   const [sure, setSure] = useState(false);
+  const [sheet, setSheet] = useState<null | 'ver' | 'ruta'>(null); // Mapas / Google Maps chooser
   if (!r || r.deleted) return <><Back label="Volver" onClick={back} /><div className="card"><span className="h">Este restaurante ya no existe</span></div></>;
 
   const x = ranked.get(r.id)!;
@@ -55,9 +55,12 @@ export default function Detail() {
 
       {hasLocation(r) ? (
         <div className="card" style={{ padding: 0, overflow: 'hidden', gap: 0 }}>
-          <MiniMap lat={r.lat!} lng={r.lng!} />
+          <button className="map-tap" aria-label="Abrir la ubicación en Mapas o Google Maps" onClick={() => setSheet('ver')}>
+            <MiniMap lat={r.lat!} lng={r.lng!} />
+            <span className="map-tap-hint"><Icon name="map" size={14} />Abrir en…</span>
+          </button>
           <div style={{ padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span className="small" style={{ flex: 1, fontSize: 13, color: 'var(--text-2)' }}>{r.address || 'Ubicación guardada'}</span>
+            <button className="small" style={{ flex: 1, fontSize: 13, color: 'var(--text-2)', background: 'none', padding: 0, textAlign: 'left', lineHeight: 1.4 }} onClick={() => setSheet('ver')}>{r.address || 'Ubicación guardada'}</button>
             <button className="btn-soft" style={{ padding: '0 12px' }} onClick={pickLocation}>Cambiar</button>
           </div>
         </div>
@@ -95,9 +98,9 @@ export default function Detail() {
 
       <div style={{ display: 'flex', gap: 10 }}>
         {hasLocation(r) && (
-          <a className="btn btn-outline" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, textDecoration: 'none' }} href={mapsLink(r.name, r.lat!, r.lng!)} target="_blank" rel="noopener">
+          <button className="btn btn-outline" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }} onClick={() => setSheet('ruta')}>
             <Icon name="route" size={18} />Cómo llegar
-          </a>
+          </button>
         )}
         <button className="btn btn-primary" style={{ flex: 1, height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }} onClick={() => openForm(r)}>
           <Icon name="edit" size={18} />Editar
@@ -114,6 +117,7 @@ export default function Detail() {
               <button className="btn btn-soft" style={{ flex: 1, background: 'var(--danger)', color: 'var(--bg)' }} onClick={remove}>Eliminar</button>
             </div>
           </div>}
+      {sheet && hasLocation(r) && <MapsSheet name={r.name} lat={r.lat!} lng={r.lng!} route={sheet === 'ruta'} onClose={() => setSheet(null)} />}
     </>
   );
 }
@@ -126,5 +130,5 @@ function MiniMap({ lat, lng }: { lat: number; lng: number }) {
     L.marker([lat, lng], { icon: pinIcon('', '#FFD166', '#0E1014', 30), interactive: false }).addTo(m);
     return () => { m.remove(); };
   }, [lat, lng]);
-  return <div ref={el} style={{ height: 150, position: 'relative' }} />;
+  return <div ref={el} style={{ height: 150, position: 'relative', pointerEvents: 'none' }} />;
 }
