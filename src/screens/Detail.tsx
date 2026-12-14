@@ -117,7 +117,7 @@ export default function Detail() {
               <button className="btn btn-soft" style={{ flex: 1, background: 'var(--danger)', color: 'var(--bg)' }} onClick={remove}>Eliminar</button>
             </div>
           </div>}
-      {sheet && hasLocation(r) && <MapsSheet name={r.name} lat={r.lat!} lng={r.lng!} route={sheet === 'ruta'} onClose={() => setSheet(null)} />}
+      {sheet && hasLocation(r) && <MapsSheet name={r.name} lat={r.lat!} lng={r.lng!} address={r.address} town={[r.city, r.province].filter(Boolean).join(', ')} route={sheet === 'ruta'} onClose={() => setSheet(null)} />}
     </>
   );
 }

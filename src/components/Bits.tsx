@@ -68,7 +68,7 @@ export function Empty({ title, text, children }: { title: string; text?: string;
 }
 
 /** Bottom sheet: choose Apple Maps ("Mapas") or Google Maps to see the restaurant or get directions. */
-export function MapsSheet({ name, lat, lng, route, onClose }: { name: string; lat: number; lng: number; route: boolean; onClose: () => void }) {
+export function MapsSheet({ name, lat, lng, address, town, route, onClose }: { name: string; lat: number; lng: number; address: string; town: string; route: boolean; onClose: () => void }) {
   const apps: { k: 'apple' | 'google'; label: string; sub: string }[] = [
     { k: 'apple', label: 'Mapas', sub: 'La app de mapas del iPhone' },
     { k: 'google', label: 'Google Maps', sub: 'Se abre la app si la tienes instalada' }
@@ -78,7 +78,7 @@ export function MapsSheet({ name, lat, lng, route, onClose }: { name: string; la
       <div className="sheet" role="dialog" aria-label={route ? 'Cómo llegar' : 'Abrir ubicación'} onClick={(e) => e.stopPropagation()}>
         <span className="label">{route ? 'Cómo llegar a ' : 'Abrir '}{name}{route ? '' : ' en…'}</span>
         {apps.map((a) => (
-          <a key={a.k} className="sheet-option" href={mapsLink(a.k, name, lat, lng, route)} target="_blank" rel="noopener" onClick={onClose}>
+          <a key={a.k} className="sheet-option" href={mapsLink(a.k, name, lat, lng, route, address, town)} target="_blank" rel="noopener" onClick={onClose}>
             <span className={'sheet-icon ' + a.k}><Icon name={route ? 'route' : 'pin'} size={20} /></span>
             <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}><b>{a.label}</b><span className="small">{a.sub}</span></span>
           </a>

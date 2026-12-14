@@ -76,8 +76,8 @@ export default function MapView() {
         `<div class="pop-name">${esc(r.name)}</div><div style="color:#9AA0AE">${esc(meta)}</div>` +
         `<div style="margin-top:4px">${visited ? (s !== null ? 'Tu nota: <b>' + score(s) + '</b>' + (x?.rank ? ' · #' + x.rank : '') : 'Visitado, sin nota') : 'Por probar'}</div>` +
         `<button class="pop-btn" data-id="${esc(r.id)}">Ver ficha</button>` +
-        `<div class="pop-links"><a href="${esc(mapsLink('apple', r.name, r.lat!, r.lng!))}" target="_blank" rel="noopener">Mapas</a>` +
-        `<a href="${esc(mapsLink('google', r.name, r.lat!, r.lng!))}" target="_blank" rel="noopener">Google Maps</a></div>`, { closeButton: true, minWidth: 200, autoPanPaddingTopLeft: [12, 150], autoPanPaddingBottomRight: [12, 60] }));
+        `<div class="pop-links"><a href="${esc(mapsLink('apple', r.name, r.lat!, r.lng!, false, r.address, place(r)))}" target="_blank" rel="noopener">Mapas</a>` +
+        `<a href="${esc(mapsLink('google', r.name, r.lat!, r.lng!, false, r.address, place(r)))}" target="_blank" rel="noopener">Google Maps</a></div>`, { closeButton: true, minWidth: 200, autoPanPaddingTopLeft: [12, 150], autoPanPaddingBottomRight: [12, 60] }));
     }
     g.addLayers(markers);
     // zoom to the pins the first time, and again whenever the filters change (e.g. only "Wine bar")

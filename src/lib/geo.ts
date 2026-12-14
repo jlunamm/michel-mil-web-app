@@ -64,15 +64,30 @@ export function shortAddress(label: string): string {
 
 export type MapsApp = 'apple' | 'google';
 
+/** "Name, address" (or name + town) so the maps apps can find the real place and show its card. */
+export function placeText(name: string, address: string, town: string): string {
+  const addr = address.trim() || town.trim();
+  if (!addr) return name;
+  // Nominatim addresses often start with the venue's name: don't repeat it
+  return addr.toLowerCase().startsWith(name.toLowerCase()) ? addr : name + ', ' + addr;
+}
+
 /**
- * Link that opens the restaurant in Apple Maps ("Mapas") or Google Maps.
- * On the iPhone both open their app if it is installed (Google Maps otherwise opens in Safari).
- * route = true opens directions to the restaurant instead of just showing it.
+ * Link that opens the restaurant in Apple Maps ("Mapas") or Google Maps with its place card
+ * (opening hours, phone, reviews…), not just a pin on some coordinates.
+ * - Apple: searches the name around the saved coordinates (unified Maps URLs, iOS 18.4+).
+ * - Google: searches "name, address".
+ * route = true opens directions to the restaurant instead.
  */
-export function mapsLink(app: MapsApp, name: string, lat: number, lng: number, route = false): string {
-  const ll = lat + ',' + lng;
-  if (app === 'apple') return 'https://maps.apple.com/?' + (route ? 'daddr=' + ll + '&q=' : 'll=' + ll + '&q=') + encodeURIComponent(name);
+export function mapsLink(app: MapsApp, name: string, lat: number, lng: number, route = false, address = '', town = ''): string {
+  const text = placeText(name, address, town);
+  const q = encodeURIComponent;
+  if (app === 'apple') {
+    return route
+      ? 'https://maps.apple.com/directions?destination=' + q(text)
+      : 'https://maps.apple.com/search?query=' + q(name) + '&center=' + lat + ',' + lng + '&span=0.01,0.01';
+  }
   return route
-    ? 'https://www.google.com/maps/dir/?api=1&destination=' + ll
-    : 'https://www.google.com/maps/search/?api=1&query=' + ll;
+    ? 'https://www.google.com/maps/dir/?api=1&destination=' + q(text)
+    : 'https://www.google.com/maps/search/?api=1&query=' + q(text);
 }
